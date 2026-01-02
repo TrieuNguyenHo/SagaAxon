@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: order-service
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+
+axon:
+  axonserver:
+    servers: localhost:8124
+  eventhandling:
+    processors:
+      sagaProcessor:
+        mode: tracking
+  serializer:
+    default: jackson
+    events: jackson
+  saga:
+    event-store:
+      enabled: true
